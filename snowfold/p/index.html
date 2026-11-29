@@ -7,6 +7,7 @@
 <title>Snowfold Puzzle</title>
 <meta name="description" content="Open a Snowfold puzzle a friend sent you.">
 <meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6826459884">
 <style>
   :root {
     --shell: #F4EFE6; --card: #FFFFFF; --stroke: rgba(0,0,0,.07);
@@ -48,7 +49,9 @@
   footer { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; color: var(--text2); font-size: .9rem; }
   .card { background: var(--card); border: 1px solid var(--stroke); border-radius: 16px; padding: 20px 22px; margin: 0 0 16px; }
   .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 14px;
-            background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+            background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; text-align: center; }
+  .button.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; }
   .button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
   code { font: .95rem ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; background: var(--shell); padding: 2px 6px; border-radius: 6px; }
   [hidden] { display: none !important; }
@@ -57,7 +60,9 @@
 <body>
 <!-- Puzzle links land here: https://chanbenny111.github.io/snowfold/p/?c=<code>.
      With Snowfold installed the link opens the app directly (universal link, see .well-known/apple-app-site-association
-     in the chanbenny111.github.io repo); otherwise this page shows an "Open in Snowfold" button and the code. -->
+     in the chanbenny111.github.io repo); otherwise this page shows an App Store button, an "Open in Snowfold" button and the code.
+     App Store links carry ct=share so App Store Connect → Analytics → Campaigns counts installs from shared puzzles;
+     add the account's pt=<provider token> from the ASC campaign link generator, or the ct is not attributed. -->
 <header>
   <div class="wrap">
     <div class="brand">
@@ -70,13 +75,16 @@
 </header>
 <main>
   <section class="card" id="puzzle" hidden>
-    <p>Someone sent you a paper-cutting puzzle. Open it in Snowfold on your iPhone or iPad; puzzles from friends are always free to play.</p>
-    <p><a class="button" id="open" href="snowfold://today">Open in Snowfold</a></p>
+    <p>Someone sent you a paper-cutting puzzle. Get Snowfold for iPhone or iPad, then come back to this link to open it. Snowfold is free to download, and puzzles from friends are always free to play.</p>
+    <div class="actions">
+      <a class="button" id="store" href="https://apps.apple.com/app/apple-store/id6826459884?ct=share&amp;mt=8">Get it on the App Store</a>
+      <a class="button secondary" id="open" href="snowfold://today">Open in Snowfold</a>
+    </div>
     <p class="muted">If nothing happens, copy this code, then in Snowfold go to Studio, tap the ⋯ menu and choose Open a puzzle code….</p>
     <p><code id="code"></code></p>
   </section>
   <section class="card">
-    <p><a href="../support.html">Support</a> · <a href="../privacy.html">Privacy Policy</a></p>
+    <p><a href="https://apps.apple.com/app/apple-store/id6826459884?ct=share&amp;mt=8">Snowfold on the App Store</a> · <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy Policy</a></p>
   </section>
 </main>
 <script>
